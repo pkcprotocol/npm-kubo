@@ -1,29 +1,63 @@
-# Publishes the version in package.json to npm as @pkcprotocol/kubo. Started by hand, after the release of the same
-# name exists in pkcprotocol/kubo. Uses npm Trusted Publishing (OIDC): the package's trusted publisher on npmjs.com
-# is this repository and this workflow file.
+# Publishes @pkcprotocol/kubo for every release of pkcprotocol/kubo, the way upstream npm-kubo follows ipfs/kubo.
+# Every 15 minutes it compares the latest release there with npm; for a release that is not on npm yet it sets the
+# version in package.json, publishes, and pushes the version commit and tag back here. Uses npm Trusted Publishing
+# (OIDC): the package's trusted publisher on npmjs.com is this repository and this workflow file, so keep its name.
 name: Publish to npm
 
 on:
+  schedule:
+    - cron: '*/15 * * * *'
   workflow_dispatch:
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
 
 jobs:
   publish:
     runs-on: ubuntu-latest
     permissions:
-      contents: read
+      contents: write
       id-token: write
     steps:
       - uses: actions/checkout@v4
+      - name: Find a release that is not on npm
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG=$(gh release view --repo pkcprotocol/kubo --json tagName -q .tagName)
+          VERSION="${TAG#v}"
+          if npm view "@pkcprotocol/kubo@${VERSION}" version > /dev/null 2>&1; then
+            echo "@pkcprotocol/kubo@${VERSION} is already published"
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "To publish: @pkcprotocol/kubo@${VERSION}"
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+            echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          fi
       # Node 24 ships an npm that supports Trusted Publishing
-      - uses: actions/setup-node@v4
+      - if: steps.check.outputs.publish == 'true'
+        uses: actions/setup-node@v4
         with:
           node-version: 24
           registry-url: 'https://registry.npmjs.org'
-      - name: The release this version installs must exist
+      - name: Publish
+        if: steps.check.outputs.publish == 'true'
         env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh release view "v$(node -p "require('./package.json').version")" --repo pkcprotocol/kubo --json tagName
-      # install without the postinstall, which would download the binary into the checkout
-      - run: npm install --ignore-scripts
-      # every version is a "-pkc.N" prerelease to npm, which then needs a tag
-      - run: npm publish --access public --tag latest
+          VERSION: ${{ steps.check.outputs.version }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          npm version "$VERSION" --no-git-tag-version --allow-same-version
+          # install without the postinstall, which would download the binary into the checkout
+          npm install --ignore-scripts
+          # every version is a "-pkc.N" prerelease to npm, which then needs a tag
+          npm publish --access public --tag latest
+          git add package.json
+          git diff --cached --quiet || git commit -m "$VERSION"
+          git tag "v$VERSION"
+          git push origin HEAD
+          git push origin "v$VERSION"

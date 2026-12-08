@@ -3,6 +3,8 @@
 >
 > Versions follow the build: `@pkcprotocol/kubo@0.43.2-pkc.1` installs `v0.43.2-pkc.1`, which is upstream Kubo `v0.43.2` with the first set of patches. Why the build exists and what it changes is in [its README](https://github.com/pkcprotocol/kubo#readme).
 >
+> Publishing is automatic: a workflow looks for new releases of `pkcprotocol/kubo` every 15 minutes and publishes the matching version here.
+>
 > Everything below this notice is the upstream README.
 
 <h1 align="center">
