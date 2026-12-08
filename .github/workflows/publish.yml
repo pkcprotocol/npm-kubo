@@ -1,0 +1,27 @@
+# Publishes the version in package.json to npm as @pkcprotocol/kubo. Started by hand, after the release of the same
+# name exists in pkcprotocol/kubo. Uses npm Trusted Publishing (OIDC): the package's trusted publisher on npmjs.com
+# is this repository and this workflow file.
+name: Publish to npm
+
+on:
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      # Node 24 ships an npm that supports Trusted Publishing
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: 'https://registry.npmjs.org'
+      - name: The release this version installs must exist
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release view "v$(node -p "require('./package.json').version")" --repo pkcprotocol/kubo --json tagName
+      - run: npm install
+      - run: npm publish --access public
