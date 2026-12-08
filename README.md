@@ -1,3 +1,10 @@
+> [!IMPORTANT]
+> **This is `@pkcprotocol/kubo`, the npm installer of [pkcprotocol's build of Kubo](https://github.com/pkcprotocol/kubo).** It is the upstream [`kubo`](https://www.npmjs.com/package/kubo) package with one change: it downloads from the releases of `pkcprotocol/kubo`. The interface is the same (`import { path } from '@pkcprotocol/kubo'`), and so are `KUBO_RELEASES_URL` and the `kubo` key in `package.json`.
+>
+> Versions follow the build: `@pkcprotocol/kubo@0.43.2-pkc.1` installs `v0.43.2-pkc.1`, which is upstream Kubo `v0.43.2` with the first set of patches. Why the build exists and what it changes is in [its README](https://github.com/pkcprotocol/kubo#readme).
+>
+> Everything below this notice is the upstream README.
+
 <h1 align="center">
   <br>
   <a href="https://docs.ipfs.tech/how-to/command-line-quick-start/"><img src="https://user-images.githubusercontent.com/157609/250148884-d6d12db8-fdcf-4be3-8546-2550b69845d8.png" alt="Kubo logo" title="Kubo logo" width="200"></a>

@@ -1,7 +1,7 @@
 {
-  "name": "kubo",
-  "version": "0.43.2",
-  "description": "Install the latest Kubo (go-ipfs) binary",
+  "name": "@pkcprotocol/kubo",
+  "version": "0.43.2-pkc.1",
+  "description": "Install pkcprotocol's build of Kubo (upstream Kubo plus the patches pkc-js nodes need)",
   "main": "src/index.js",
   "scripts": {
     "postinstall": "node src/post-install.js",
@@ -26,7 +26,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ipfs/npm-kubo.git"
+    "url": "git+https://github.com/pkcprotocol/npm-kubo.git"
   },
   "keywords": [
     "ipfs",
@@ -35,9 +35,9 @@
   "author": "Protocol Labs, Inc.",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/ipfs/npm-kubo/issues"
+    "url": "https://github.com/pkcprotocol/npm-kubo/issues"
   },
-  "homepage": "https://github.com/ipfs/npm-kubo",
+  "homepage": "https://github.com/pkcprotocol/npm-kubo",
   "types": "./src/types.d.ts",
   "devDependencies": {
     "@types/got": "^9.6.12",
@@ -61,5 +61,8 @@
     "pkg-conf": "^3.1.0",
     "tar-fs": "^2.1.0",
     "unzip-stream": "^0.3.0"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

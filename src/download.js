@@ -28,7 +28,8 @@ const hasha = require('hasha')
 const cproc = require('child_process')
 const isWin = process.platform === 'win32'
 
-const DEFAULT_RELEASES_URL = 'https://github.com/ipfs/kubo/releases'
+// pkcprotocol's build of Kubo: upstream releases plus a short list of patches, see its README
+const DEFAULT_RELEASES_URL = 'https://github.com/pkcprotocol/kubo/releases'
 
 /**
  * avoid expensive fetch if file is already in cache
