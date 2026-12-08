@@ -1,6 +1,6 @@
 {
   "name": "@pkcprotocol/kubo",
-  "version": "0.43.2-pkc.1",
+  "version": "0.43.2-pkc.2",
   "description": "Install pkcprotocol's build of Kubo (upstream Kubo plus the patches pkc-js nodes need)",
   "main": "src/index.js",
   "scripts": {
