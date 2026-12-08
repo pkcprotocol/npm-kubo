@@ -341,8 +341,12 @@ async function link ({ depBin, version }) {
 
   var actualVersion = `v${m[1]}`
 
-  if (actualVersion !== version) {
-    throw new Error(`version mismatch: expected ${version} got ${actualVersion}`)
+  // A pkcprotocol build keeps the version number of the upstream release it is
+  // built from: v0.43.2-pkc.1 reports itself as 0.43.2.
+  const expectedVersion = version.replace(/-pkc\.[0-9]+$/, '')
+
+  if (actualVersion !== expectedVersion) {
+    throw new Error(`version mismatch: expected ${expectedVersion} got ${actualVersion}`)
   }
 
   return localBin
